@@ -1,0 +1,32 @@
+name: Import NexusERP source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "NexusERP-1.0.zip.b64"
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Restore project files
+        run: |
+          base64 --decode NexusERP-1.0.zip.b64 > /tmp/nexus-erp.zip
+          mkdir -p /tmp/nexus-erp
+          unzip -q /tmp/nexus-erp.zip -d /tmp/nexus-erp
+          cp -a /tmp/nexus-erp/nexus-erp/. .
+          rm -f NexusERP-1.0.zip.b64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add NexusERP application source"
+          git push origin HEAD:main
