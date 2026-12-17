@@ -1,0 +1,1 @@
+"""NexusERP application package."""

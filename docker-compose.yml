@@ -1,0 +1,16 @@
+services:
+  nexus-erp:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      NEXUS_SECRET_KEY: ${NEXUS_SECRET_KEY:?Set NEXUS_SECRET_KEY in your environment}
+      NEXUS_DATABASE_URL: sqlite:////data/nexus_erp.db
+      NEXUS_ADMIN_EMAIL: ${NEXUS_ADMIN_EMAIL:?Set NEXUS_ADMIN_EMAIL}
+      NEXUS_ADMIN_PASSWORD: ${NEXUS_ADMIN_PASSWORD:?Set NEXUS_ADMIN_PASSWORD}
+    volumes:
+      - nexus-data:/data
+    restart: unless-stopped
+volumes:
+  nexus-data:

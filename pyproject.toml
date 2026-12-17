@@ -1,0 +1,10 @@
+[project]
+name = "nexus-erp"
+version = "1.0.0"
+description = "Inventory, sales, purchasing and business analytics platform"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
