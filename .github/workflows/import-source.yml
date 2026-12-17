@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "NexusERP-archive/part-07.txt"
+      - "NexusERP-archive/trigger.txt"
 
 permissions:
   contents: write
@@ -25,6 +25,7 @@ jobs:
           mkdir -p /tmp/nexus-erp
           tar -xzf /tmp/nexus-erp.tar.gz -C /tmp/nexus-erp
           cp -a /tmp/nexus-erp/nexus-erp/. .
+          rm -f .github/workflows/ci.yml
           rm -rf NexusERP-archive
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
